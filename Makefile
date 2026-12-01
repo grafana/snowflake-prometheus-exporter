@@ -5,8 +5,8 @@ DOCKER_IMAGE_NAME ?= snowflake-exporter
 ALL_SRC := $(shell find . -name '*.go' -o -name 'Dockerfile*' -type f | sort)
 
 # Must precede `include Makefile.common` as it'll otherwise get overwritten
-GOLANGCI_LINT_VERSION := c0d3ddc9cf3faa61a4e378e879ece580256d76e5 # v2.12.2
-GOVULNCHECK_VERSION ?= 617f44b718537dccdea1915395650e0529e3b72e # v1.7.0
+GOLANGCI_LINT_VERSION := 25c5369a93aacb8cccea0d46e1569ca4a194564d # v2.15.0
+GOVULNCHECK_VERSION ?= ef4cb2f7cae47fe3e21fc596455f694951867b29 # v1.10.0
 GOVULNCHECK          = $(FIRST_GOPATH)/bin/govulncheck
 
 all:: vet common-all security-check
@@ -41,11 +41,11 @@ security-check: vuln-check gosec-check
 # Check if .github/workflows/*.yml need to be updated
 # when changing the install-ci-deps target.
 install-ci-deps:
-	go install github.com/google/go-jsonnet/cmd/jsonnet@v0.20.0
-	go install github.com/google/go-jsonnet/cmd/jsonnetfmt@v0.20.0
-	go install github.com/google/go-jsonnet/cmd/jsonnet-lint@v0.20.0
+	go install github.com/google/go-jsonnet/cmd/jsonnet@v0.22.0
+	go install github.com/google/go-jsonnet/cmd/jsonnetfmt@v0.22.0
+	go install github.com/google/go-jsonnet/cmd/jsonnet-lint@v0.22.0
 	go install github.com/monitoring-mixins/mixtool/cmd/mixtool@ea35232b9d85b4cd7943b481c6f90fd94f1ec0ca # main, 2026-05-04 (no release tags published)
-	go install github.com/jsonnet-bundler/jsonnet-bundler/cmd/jb@v0.5.1
+	go install github.com/jsonnet-bundler/jsonnet-bundler/cmd/jb@v0.6.0
 	go install github.com/grafana/grizzly/cmd/grr@v0.7.1 # latest release, 2025-01-22
 
 fmt:
